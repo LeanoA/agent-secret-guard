@@ -131,6 +131,18 @@ Once installed, **everything runs automatically in the background** — you do n
    - **`install-guardrails`**: ask your agent *"add commit guardrails / pre-commit secret scanning to this repo"* when setting up a repository without `.pre-commit-config.yaml`.
    - **`secret-leak-response`**: ask your agent *"a secret leaked, help me rotate it and clean git history"* to follow the incident-response runbook without printing secret values.
 
+### Working With Blocked `.env` & Managing Keys
+
+Because Layer 1 blocks the agent from reading or sourcing `.env` directly, use one of the workflows documented in [**Day-to-Day Workflows & Key Management**](docs/workflows-and-secrets.md):
+
+| Section in guide | What you will find in depth |
+|---|---|
+| **1. Runtime Secret Injection** | How to let the agent start and restart servers/tests automatically via `op run`, `infisical run`, or `doppler run` with `.env.template`. |
+| **2. Human-Started Daemons + Templates** | How to run local proxies/DBs once from your shell (`source .env`) while the agent tests against `.env.example`. |
+| **3. Local Wrappers & `direnv exec`** | How `Makefile`/script wrappers interact with `hooks/guard.py` and the security tradeoffs to watch out for. |
+| **4. `.venv` vs `.env` (Python)** | Why virtual environments work out of the box and what triggers a block in Python commands. |
+| **Key Management Checklist** | Concrete setup checks across `AGENTS.md`/`CLAUDE.md`, `.gitignore`, `pre-commit`, and rotation. |
+
 ## Releasing to npm (CI/CD)
 
 Normal pushes to `main` only run CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Releases to npm are triggered only when a new `v*` tag is pushed or a GitHub Release is published, using [`.github/workflows/publish.yml`](.github/workflows/publish.yml) via **Trusted Publishing (OIDC)** with provenance attestation:
